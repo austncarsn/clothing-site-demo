@@ -18,14 +18,12 @@ import { MobileMenu } from './MobileMenu';
 interface NavigationProps {
   cartCount: number;
   onCartOpen: () => void;
-  onPreviewOpen: () => void;
   currentPage?: string;
 }
 
 export function Navigation({
   cartCount,
   onCartOpen,
-  onPreviewOpen,
   currentPage = 'home'
 }: NavigationProps) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -374,36 +372,6 @@ export function Navigation({
                           Contact
                         </a>
                       </li>
-                      <li>
-                        <button
-                          onClick={onPreviewOpen}
-                          aria-current={currentPage === 'preview' ? 'page' : undefined}
-                          style={{
-                            background: 'none',
-                            border: 'none',
-                            color: currentPage === 'preview' ? '#1a1a1a' : '#4a4a4a',
-                            fontFamily: 'var(--font-mono)',
-                            fontSize: '11px',
-                            fontWeight: '700',
-                            letterSpacing: '0.15em',
-                            textTransform: 'uppercase',
-                            cursor: 'pointer',
-                            transition: 'color 0.2s ease-out',
-                            padding: '8px 0',
-                            position: 'relative'
-                          }}
-                          onMouseEnter={(e) => {
-                            e.currentTarget.style.color = '#1a1a1a';
-                          }}
-                          onMouseLeave={(e) => {
-                            if (currentPage !== 'preview') {
-                              e.currentTarget.style.color = '#4a4a4a';
-                            }
-                          }}
-                        >
-                          Preview
-                        </button>
-                      </li>
                     </ul>
                   </nav>
                 </>
@@ -543,7 +511,6 @@ export function Navigation({
           onClose={() => setIsMobileMenuOpen(false)}
           cartCount={cartCount}
           onCartOpen={onCartOpen}
-          onPreviewOpen={onPreviewOpen}
           currentPage={currentPage}
         />
       )}

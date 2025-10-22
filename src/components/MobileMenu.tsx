@@ -21,7 +21,6 @@ interface MobileMenuProps {
   cartCount: number;
   onCartOpen: () => void;
   currentPage?: string;
-  onPreviewOpen?: () => void;
 }
 
 export function MobileMenu({
@@ -29,8 +28,7 @@ export function MobileMenu({
   onClose,
   cartCount,
   onCartOpen,
-  currentPage = 'home',
-  onPreviewOpen
+  currentPage = 'home'
 }: MobileMenuProps) {
   const containerRef = useFocusTrap({
     isActive: isOpen,
@@ -163,8 +161,7 @@ export function MobileMenu({
               { label: 'Home', id: 'home', action: () => { window.scrollTo({ top: 0, behavior: 'smooth' }); onClose(); } },
               { label: 'New Arrival', id: 'new-arrival', action: onClose },
               { label: 'About', id: 'about', action: onClose },
-              { label: 'Contact', id: 'contact', action: onClose },
-              { label: 'Preview', id: 'preview', action: () => { if (onPreviewOpen) onPreviewOpen(); onClose(); } }
+              { label: 'Contact', id: 'contact', action: onClose }
             ].map((link) => (
               <li key={link.id}>
                 <button

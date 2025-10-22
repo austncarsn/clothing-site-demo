@@ -66,7 +66,6 @@ export default function App() {
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
   const [currentImageIndex, setCurrentImageIndex] = useState<Record<number, number>>({});
   const [isImageZoomed, setIsImageZoomed] = useState<boolean>(false);
-  const [isPreviewOpen, setIsPreviewOpen] = useState<boolean>(false);
 
   const products: Product[] = [
     {
@@ -531,7 +530,6 @@ export default function App() {
         <Navigation
           cartCount={cartCount}
           onCartOpen={() => setIsCartOpen(true)}
-          onPreviewOpen={() => setIsPreviewOpen(true)}
           currentPage="home"
         />
 
@@ -1198,20 +1196,7 @@ export default function App() {
         closeButton
       />
 
-      {/* Preview Modal */}
-      <Dialog open={isPreviewOpen} onOpenChange={setIsPreviewOpen}>
-        <DialogContent 
-          style={{
-            maxWidth: '1280px',
-            width: '95vw',
-            maxHeight: '95vh',
-            padding: '0',
-            background: '#0f0f10',
-            border: '2px solid #ADC7EA',
-            borderRadius: '0',
-            overflow: 'hidden'
-          }}
-        >
+
           <div style={{ padding: '20px', borderBottom: '1px solid #333' }}>
             <DialogTitle style={{
               fontFamily: 'ui-monospace, Menlo, Consolas, monospace',
